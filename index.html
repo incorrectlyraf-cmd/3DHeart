@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body style="margin:0; background:#000; overflow:hidden;">
+    <canvas id="h"></canvas>
+    <script>
+        const c = document.getElementById('h'), x = c.getContext('2d');
+        let a = 0;
+        
+        const resize = () => { c.width = innerWidth; c.height = innerHeight; };
+        window.onresize = resize; resize();
+
+        function draw() {
+            x.fillStyle = "rgba(0,0,0,0.1)";
+            x.fillRect(0, 0, c.width, c.height);
+            
+            // Reduced layers and particles for clarity
+            for (let l = 0; l < 10; l++) {
+                x.fillStyle = `rgba(255,105,180,${1 - l/10})`;
+                x.font = `${12 + l}px Arial`;
+
+                for (let i = 0; i < 60; i++) {
+                    let t = (i / 60) * Math.PI * 2;
+                    let rX = 16 * Math.pow(Math.sin(t), 3);
+                    let rY = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+
+                    const s = 15 + l;
+                    const finalX = c.width/2 + (rX * Math.cos(a + l*0.05)) * s;
+                    const finalY = c.height/2 + (rY + Math.sin(a)) * s;
+
+                    x.fillText("I love you", finalX, finalY);
+                }
+            }
+            a += 0.005; // Very slow speed
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
